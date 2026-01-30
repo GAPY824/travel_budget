@@ -1,0 +1,103 @@
+# Travel Planner Program in Python
+
+class Destination:
+    def __init__(self, name, location, start_date, end_date, cost):
+        self.name = name
+        self.location = location
+        self.start_date = start_date
+        self.end_date = end_date
+        self.cost = cost
+
+
+def add_destination(trip):
+    if len(trip) >= 10:
+        print("You can only add up to 10 destinations.")
+        return
+
+    name = input("\nEnter the name of the destination: ")
+    location = input("Enter the location of the destination: ")
+    start_date = input("Enter the start date (DD/MM/YYYY): ")
+    end_date = input("Enter the end date (DD/MM/YYYY): ")
+
+    try:
+        cost = float(input("Enter the cost of the destination: "))
+    except ValueError:
+        print("Invalid cost. Please enter a number.")
+        return
+
+    trip.append(Destination(name, location, start_date, end_date, cost))
+    print("Destination added successfully!")
+
+
+def view_destinations(trip):
+    if not trip:
+        print("\nNo destinations added yet.")
+        return
+
+    print("\nDestinations in your travel plan:")
+    for i, dest in enumerate(trip, start=1):
+        print(f"\nDestination {i}:")
+        print(f"Name: {dest.name}")
+        print(f"Location: {dest.location}")
+        print(f"Start Date: {dest.start_date}")
+        print(f"End Date: {dest.end_date}")
+        print(f"Cost: {dest.cost:.2f}")
+
+
+def remove_destination(trip):
+    if not trip:
+        print("\nNo destinations to remove.")
+        return
+
+    try:
+        index = int(input(f"\nEnter the index of the destination to remove (1 to {len(trip)}): "))
+        if index < 1 or index > len(trip):
+            print("Invalid index.")
+            return
+    except ValueError:
+        print("Please enter a valid number.")
+        return
+
+    trip.pop(index - 1)
+    print("Destination removed successfully!")
+
+
+def total_cost(trip):
+    total = sum(dest.cost for dest in trip)
+    print(f"\nTotal cost of the trip: {total:.2f}")
+
+
+def main():
+    trip = []
+
+    while True:
+        print("\nTravel Planner Menu:")
+        print("1. Add Destination")
+        print("2. View Destinations")
+        print("3. Remove Destination")
+        print("4. Total Trip Cost")
+        print("5. Exit")
+
+        try:
+            choice = int(input("Enter your choice: "))
+        except ValueError:
+            print("Invalid choice. Please enter a number.")
+            continue
+
+        if choice == 1:
+            add_destination(trip)
+        elif choice == 2:
+            view_destinations(trip)
+        elif choice == 3:
+            remove_destination(trip)
+        elif choice == 4:
+            total_cost(trip)
+        elif choice == 5:
+            print("Exiting Travel Planner. Have a great trip!")
+            break
+        else:
+            print("Invalid choice. Please try again.")
+
+
+if __name__ == "__main__":
+    main()
